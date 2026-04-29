@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমাদের নতুন শুরু</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, #1e3c72, #2a5298); /* সমুদ্রের রঙের আমেজ */
+            color: white;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* সমুদ্রের ঢেউয়ের মতো ইফেক্ট */
+        .ocean-bg {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 20%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50% 50% 0 0;
+            filter: blur(10px);
+            animation: wave 5s infinite ease-in-out;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            z-index: 10;
+            max-width: 400px;
+        }
+
+        h1 { font-size: 24px; margin-bottom: 20px; }
+        p { font-size: 18px; line-height: 1.5; }
+
+        .btn-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-around;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #888; color: white; position: absolute; left: 220px; }
+
+        #successMessage { display: none; }
+        .heart { font-size: 50px; color: #ff4d6d; }
+    </style>
+</head>
+<body>
+
+    <div class="ocean-bg"></div>
+
+    <div class="container" id="mainBox">
+        <div id="proposalContent">
+            <div class="heart">💙</div>
+            <h1>শোনো...</h1>
+            <p>সমুদ্রের নীল জলরাশির মতো তোমার চোখগুলোও কত গভীর! আমি আমার জীবনের বাকিটা পথ তোমার সাথে এই বালুকাচরে হাঁটতে চাই।</p>
+            <p><strong>তুমি কি আমার হবে?</strong></p>
+            
+            <div class="btn-group">
+                <button id="yesBtn" onclick="celebrate()">হ্যাঁ</button>
+                <button id="noBtn" onmouseover="moveNo()">না</button>
+            </div>
+        </div>
+
+        <div id="successMessage">
+            <div class="heart">💖</div>
+            <h1>আই লাভ ইউ!</h1>
+            <p>জানতাম তুমি রাজি হবে! চলো একদিন কক্সবাজার গিয়ে সূর্যাস্ত দেখি।</p>
+        </div>
+    </div>
+
+    <script>
+        // "না" বাটনটি মাউস নিলে দূরে সরে যাবে
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.clientWidth);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // "হ্যাঁ" বললে মেসেজ দেখাবে
+        function celebrate() {
+            document.getElementById('proposalContent').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // ছোটখাটো কনফেটি ইফেক্ট বা অন্য কিছু চাইলে যোগ করা যায়
+            document.body.style.background = "linear-gradient(to bottom, #ff758c, #ff7eb3)";
+        }
+    </script>
+
+</body>
+</html>
